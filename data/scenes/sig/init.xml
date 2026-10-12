@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+
+	<integrator type="path"/>
+
+    <sensor type="perspective">
+		<float name="farClip" value="10000" />
+		<float name="focusDistance" value="161.492" />
+		<float name="fov" value="45" />
+		<string name="fovAxis" value="x" />
+		<float name="nearClip" value="0.01" />
+		<transform name="toWorld">
+
+			<lookAt origin="0,1,3" target="0,1,0" up="0, 1.0, 0.0"/>
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="512" />
+		</sampler>
+
+		<film type="hdrfilm">
+			<integer name="height" value="512" />
+			<integer name="width" value="512" />
+			<rfilter type="tent" />
+		</film>
+	</sensor>
+
+    <bsdf type="roughdielectric" id="rd">
+		<float name="intIOR" value="1.5" />
+		<float name="extIOR" value="1.0" />
+		<float name="alpha" value="0.01" />
+	</bsdf>
+
+	<bsdf type="roughdielectricori" id="rdori">
+		<float name="intIOR" value="1.5" />
+		<float name="extIOR" value="1.0" />
+		<float name="alpha" value="0.01" />
+	</bsdf>
+
+    <bsdf type="diffuse" id="lightBSDF">
+		<rgb value="0.5 0.5 0.5" name="reflectance"/>
+	</bsdf>
+
+    <bsdf type="diffuse" id="pb">
+		<rgb name="reflectance" value="0.3, 0.3, 0.3" />
+	</bsdf>
+
+    <bsdf type="diffuse" id="floorBSDF">
+		<!-- <spectrum name="reflectance" value="0.01, 0.01, 0.01" /> -->
+		<texture type="bitmap" name="reflectance">
+			<string name="filename" value="paper.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+	</bsdf>
+
+    <shape type="obj">
+		<string name="filename" value="sig.obj"/>
+		<ref id="lightBSDF"/>
+		<emitter type="area">
+			<rgb value="1 1 1" name="radiance"/>
+		</emitter>
+	</shape>
+
+    <!-- <shape type="obj">
+		<string name="filename" value="light.obj"/>
+		<ref id="lightBSDF"/>
+		<emitter type="area">
+			<rgb value="600 420 150" name="radiance"/>
+		</emitter>
+        <transform name="toWorld">
+			<translate x="0" y="2" z="0.0" />
+		</transform>
+	</shape> -->
+
+    <shape type="obj">
+		<string name="filename" value="plane_3.obj" />
+		<ref id="rd" />
+		<boolean name="faceNormals" value="false" />
+	</shape>
+
+	<shape type="obj">
+		<string name="filename" value="plane_2.obj" />
+		<ref id="rd" />
+		<boolean name="faceNormals" value="false" />
+	</shape>
+
+    <!-- <shape type="obj">
+		<string name="filename" value="plane_3_border.obj" />
+		<ref id="pb" />
+	</shape>
+	
+	<shape type="obj">
+		<string name="filename" value="wall.obj" />
+		<ref id="lightBSDF" />
+
+        <transform name="toWorld">
+			<translate x="0" y="0" z="0.0" />
+		</transform>
+	</shape> -->
+
+</scene>

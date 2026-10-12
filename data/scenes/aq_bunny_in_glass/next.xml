@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<scene version="0.5.0">
+	<integrator type="volpath">
+		<integer name="maxDepth" value="5" />
+	</integrator>
+
+	<sensor type="perspective">
+		<float name="farClip" value="10000" />
+		<float name="focusDistance" value="161.492" />
+		<float name="fov" value="10" />
+		<string name="fovAxis" value="x" />
+		<float name="nearClip" value="0.01" />
+		<transform name="toWorld">
+
+			<lookat target="94.6555, 87.2046, 101.077" origin="95.2236, 87.7657, 101.679" up="-0.394331, 0.827705, -0.399259" />
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="512" />
+		</sampler>
+
+		<film type="hdrfilm">
+			<integer name="height" value="256" />
+			<integer name="width" value="256" />
+			<rfilter type="box" />
+		</film>
+	</sensor>
+
+	<bsdf type="roughdielectric" id="rd">
+		<float name="intIOR" value="1.5" />
+		<float name="extIOR" value="1.0" />
+		<float name="alpha" value="0.05" />
+	</bsdf>
+
+	<bsdf type="diffuse" id="light">
+		<spectrum name="reflectance" value="0, 0, 0" />
+	</bsdf>
+
+	<bsdf type="diffuse" id="white">
+		<spectrum name="reflectance" value="0.725, 0.71, 0.68"/>
+	</bsdf>
+	<bsdf type="diffuse" id="floor">
+		<spectrum name="reflectance" value="0.4, 0.4, 0.3"/>
+	</bsdf>
+
+	<bsdf type="diffuse" id="blue">
+		<spectrum name="reflectance" value="0.1, 0.035, 0.073"/>
+	</bsdf>
+
+	<shape type="obj">
+		<string name="filename" value="mesh.obj" />
+		<boolean name="faceNormals" value="false" />
+		<ref id="blue" />
+	</shape>
+
+	<shape type="obj">
+		<string name="filename" value="tank.obj" />
+		<transform name="toWorld">
+			<scale x="8.0" y="8.0" z="8.0" />
+			<translate x="0.5" y="-4.0" z="1.4" />
+		</transform>
+		<boolean name="faceNormals" value="true" />
+		<ref id="rd" />
+	</shape>
+
+	<shape type="obj">
+		<string name="filename" value="floor.obj" />
+		<transform name="toWorld">
+			<scale x="1000.0" y="1.0" z="1000.0" />
+			<rotate x='1' y='0' z="0" angle="90"/>
+			<translate  z="-8.0" />
+		</transform>
+		<boolean name="faceNormals" value="true" />
+		<ref id="floor" />
+	</shape>
+
+	<shape type="obj">
+		<string name="filename" value="top_light.obj" />
+		<ref id="light" />
+		<transform name="toWorld">
+			<scale x="10" y="1" z="1" />
+			<translate x="0" y="200.0" z="0.0" />
+			<rotate x='1' y='0' z="0" angle="45"/>
+		</transform>
+		<emitter type="area">
+			<spectrum name="radiance" value="10.0, 10.0, 10.0" />
+		</emitter>
+	</shape>
+	<shape type="obj">
+		<string name="filename" value="top_light.obj" />
+		<ref id="light" />
+		<transform name="toWorld">
+			<scale x="10" y="1" z="1" />
+			<translate x="0" y="200.0" z="0.0" />
+			<rotate x='1' y='0' z="0" angle="135"/>
+		</transform>
+		<emitter type="area">
+			<spectrum name="radiance" value="10.0, 10.0, 10.0" />
+		</emitter>
+	</shape>
+</scene>

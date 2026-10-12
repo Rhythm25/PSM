@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+
+	<integrator type="path"/>
+
+    <sensor type="perspective">
+		<float name="farClip" value="10000" />
+		<float name="focusDistance" value="161.492" />
+		<float name="fov" value="25" />
+		<string name="fovAxis" value="x" />
+		<float name="nearClip" value="0.01" />
+		<transform name="toWorld">
+
+			<lookAt origin="0,-250,0" target="0,-300,0" up="0, 0.0, 1.0"/>
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="512" />
+		</sampler>
+
+		<film type="hdrfilm">
+			<integer name="height" value="256" />
+			<integer name="width" value="256" />
+			<rfilter type="tent" />
+		</film>
+	</sensor>
+
+    <bsdf type="diffuse" id="DishesBSDF">
+		<rgb value="0.725000 0.710000 0.680000" name="reflectance"/>
+	</bsdf>
+
+    <bsdf type="diffuse" id="TableBSDF">
+		<rgb value="0.6 0.6 0.6" name="reflectance"/>
+	</bsdf>
+
+
+
+    <bsdf type="conductor" id="pure">
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+
+    <shape type="obj">
+		<string name="filename" value="meshes/Squirrel1.obj" />
+		<boolean name="faceNormals" value="false" />
+		<ref id="DishesBSDF" />
+	</shape>
+
+    <!-- <shape type="obj">
+		<string name="filename" value="meshes/back.obj" />
+		<ref id="TableBSDF" />
+	</shape> -->
+    <shape type="obj">
+		<string name="filename" value="meshes/up.obj" />
+		<ref id="TableBSDF" />
+	</shape>
+    <shape type="obj">
+		<string name="filename" value="meshes/down.obj" />
+		<ref id="TableBSDF" />
+	</shape>
+    <shape type="obj">
+		<string name="filename" value="meshes/left.obj" />
+		<ref id="TableBSDF" />
+	</shape>
+    <shape type="obj">
+		<string name="filename" value="meshes/right.obj" />
+		<ref id="TableBSDF" />
+	</shape>
+    <shape type="obj">
+		<string name="filename" value="meshes/mirror.obj" />
+		<ref id="pure" />
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="meshes/light1.obj"/>
+		<ref id="TableBSDF"/>
+		<emitter type="area">
+			<rgb value="30 30 30" name="radiance"/>
+		</emitter>
+
+	</shape>
+
+
+</scene>

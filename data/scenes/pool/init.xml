@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+	<integrator type="path" />
+
+    <sensor type="perspective">
+        <string name="fov_axis" value="x"/>
+        <float name="fov" value="80"/>
+        <float name="nearClip" value="0.010000"/>
+		<float name="farClip" value="10000.000000"/>
+        <transform name="to_world">
+            <lookAt origin="0,2.0395,-0.5011" target="0,1.0395,-0.2011" up="0, 1.0, 0.0"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sample_count" value="32" />
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="256" />
+            <integer name="height" value="256" />
+            <rfilter type="tent" />
+        </film>
+    </sensor>
+
+    <bsdf type="dielectric" id="water">
+		<float name="intIOR" value="1.33" />
+		<float name="extIOR" value="1.0" />
+	</bsdf>
+
+    
+
+    <bsdf type="diffuse" id="lightBSDF">
+		<rgb value="0.000000 0.000000 0.000000" name="reflectance"/>
+	</bsdf>
+
+    <bsdf type="diffuse" id="pool_insideBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/tex1.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+
+    <bsdf type="diffuse" id="pool_borderBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles54_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="floor1BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles27_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="floor2BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles50_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="ladder_stepsBSDF">
+        <rgb name="reflectance" value="0.73, 0.58, 0.43"/>
+    </bsdf>
+
+
+    <bsdf type="diffuse" id="chairs_woodBSDF">
+        <rgb name="reflectance" value="0.73, 0.58, 0.43"/>
+    </bsdf>
+
+    <bsdf type="diffuse" id="chair_fabric_1BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Striped_cotton_01_2K_Base_Color.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="chair_fabric_2BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Striped_cotton_01_2K_Base_Color_2.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="umbrella_baseBSDF">
+        <rgb name="reflectance" value="0.25, 0.25, 0.25"/>
+    </bsdf>
+
+    <bsdf type="diffuse" id="umbrella_cylindersBSDF">
+        <rgb name="reflectance" value="0.03, 0.03, 0.03"/>
+    </bsdf>
+
+    <bsdf type="diffuse" id="umbrella_topBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/siggraph_logo.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="diffuse" id="torusBSDF">
+        <rgb name="reflectance" value="0.8, 0.426, 0.707"/>
+    </bsdf>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/init1.obj"/>
+        <ref id="torusBSDF" />
+        <boolean name="faceNormals" value="false" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/water1.obj"/>
+        <ref id="water" />
+        <boolean name="faceNormals" value="false" />
+        <transform name="toWorld">
+			<translate x="0" y="1.0395" z="-0.2011" />
+		</transform>
+    </shape>
+
+    
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_inside3.obj" />
+        <ref id="pool_insideBSDF" />
+        <transform name="toWorld">
+			<translate x="0" y="1.0395" z="-0.2011" />
+		</transform>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/ground.obj" />
+        <ref id="pool_insideBSDF" />
+        <transform name="toWorld">
+			<translate x="-1" y="1.0395" z="7.8" />
+		</transform>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_border1.obj" />
+        <ref id="pool_borderBSDF" />
+        <transform name="toWorld">
+			<translate x="0" y="1.0395" z="-0.2011" />
+		</transform>
+    </shape>
+
+
+    <shape type="obj">
+        <string name="filename" value="meshes/light16.obj" />
+        <ref id="lightBSDF"/>
+        <emitter type="area">
+            <rgb name="radiance" value="60" />
+        </emitter>
+        <transform name="toWorld">
+			<translate x="0" y="1.0395" z="-0.2011" />
+		</transform>
+    </shape>
+
+</scene>

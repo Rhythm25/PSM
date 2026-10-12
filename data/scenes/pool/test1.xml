@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+	<integrator type="path" />
+
+    <sensor type="perspective">
+        <string name="fov_axis" value="x"/>
+        <float name="fov" value="80"/>
+        <float name="nearClip" value="0.010000"/>
+		<float name="farClip" value="10000.000000"/>
+        <transform name="to_world">
+            <lookAt origin="0,1,-0.3" target="0,0,0" up="0, 1.0, 0.0"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sample_count" value="32" />
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="512" />
+            <integer name="height" value="512" />
+            <rfilter type="tent" />
+        </film>
+    </sensor>
+
+    <bsdf type="dielectric" id="water">
+		<float name="intIOR" value="1.33" />
+		<float name="extIOR" value="1.0" />
+	</bsdf>
+
+    <bsdf type="roughconductorori" id="duckBSDF">
+		<float name="alpha" value="0.01"/>
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+    <bsdf type="roughconductor" id="duckBSDFrd">
+		<float name="alpha" value="0.01"/>
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+    <bsdf type="conductor" id="pure">
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+    <!-- 灯光材质 (漫反射，黑色) -->
+    <bsdf type="diffuse" id="lightBSDF">
+		<rgb value="0.000000 0.000000 0.000000" name="reflectance"/>
+	</bsdf>
+
+    <!-- 泳池内部材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="pool_insideBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles06_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <bsdf type="roughdielectricori" id="rdori">
+		<float name="intIOR" value="1.33" />
+		<float name="extIOR" value="1.0" />
+		<float name="alpha" value="0.001" />
+	</bsdf>
+
+    <bsdf type="roughdielectric" id="rd">
+		<float name="intIOR" value="1.33" />
+		<float name="extIOR" value="1.0" />
+		<float name="alpha" value="0.001" />
+	</bsdf>
+
+    <!-- 泳池边缘材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="pool_borderBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles54_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 地面1材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="floor1BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles27_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 地面2材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="floor2BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Tiles50_col.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 梯子踏步材质 (漫反射，木色) -->
+    <bsdf type="diffuse" id="ladder_stepsBSDF">
+        <rgb name="reflectance" value="0.43, 0.58, 0.73"/>
+    </bsdf>
+
+    <!-- 梯子金属部件材质 (粗糙导体) -->
+    <bsdf type="roughconductorori" id="ladder_metalBSDF">
+        <float name="alpha" value="0.2"/>
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+    </bsdf>
+
+    <!-- 椅子木质部分材质 (漫反射，木色) -->
+    <bsdf type="diffuse" id="chairs_woodBSDF">
+        <rgb name="reflectance" value="0.73, 0.58, 0.43"/>
+    </bsdf>
+
+    <!-- 椅子布料1材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="chair_fabric_1BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Striped_cotton_01_2K_Base_Color.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 椅子布料2材质 (漫反射，带贴图) -->
+    <bsdf type="diffuse" id="chair_fabric_2BSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/Striped_cotton_01_2K_Base_Color_2.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 遮阳伞底座材质 (漫反射，深灰色) -->
+    <bsdf type="diffuse" id="umbrella_baseBSDF">
+        <rgb name="reflectance" value="0.25, 0.25, 0.25"/>
+    </bsdf>
+
+    <!-- 遮阳伞支柱材质 (漫反射，黑色) -->
+    <bsdf type="diffuse" id="umbrella_cylindersBSDF">
+        <rgb name="reflectance" value="0.03, 0.03, 0.03"/>
+    </bsdf>
+
+    <!-- 遮阳伞顶部材质 (漫反射，带logo贴图) -->
+    <bsdf type="diffuse" id="umbrella_topBSDF">
+        <texture type="bitmap" name="reflectance">
+			<string name="filename" value="textures/siggraph_logo.exr"/>
+			<boolean name="raw" value="true"/>
+		</texture>
+    </bsdf>
+
+    <!-- 圆环材质 (漫反射，粉色) -->
+    <bsdf type="diffuse" id="torusBSDF">
+        <rgb name="reflectance" value="0.8, 0.426, 0.707"/>
+    </bsdf>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/king2.obj"/>
+        <ref id="torusBSDF" />
+        <boolean name="faceNormals" value="false" />
+        <transform name="toWorld">
+			<translate x="0" y="0" z="-0.2" />
+		</transform>
+    </shape>
+
+    <!-- <shape type="obj">
+        <string name="filename" value="meshes/duck1.obj"/>
+        <ref id="duckBSDFrd" />
+        <boolean name="faceNormals" value="false" />
+    </shape> -->
+
+    <shape type="obj">
+        <string name="filename" value="meshes/water1.obj"/>
+        <ref id="water" />
+        <boolean name="faceNormals" value="false" />
+    </shape>
+
+    
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_inside3.obj" />
+        <ref id="ladder_stepsBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_border1.obj" />
+        <ref id="pool_borderBSDF" />
+    </shape>
+
+    <!-- <shape type="obj">
+        <string name="filename" value="meshes/floor1.obj" />
+        <ref id="floor1BSDF" />
+        <transform name="toWorld">
+			<translate x="-0.21" y="0.696" z="-0.2078" />
+		</transform>
+    </shape> -->
+
+   <!-- <shape type="obj">
+        <string name="filename" value="meshes/floor2.obj" />
+        <ref id="floor2BSDF" />
+    </shape> -->
+
+    <!-- <shape type="obj">
+        <string name="filename" value="meshes/ladder_steps.obj" />
+        <ref id="ladder_stepsBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/ladder_metal.obj" />
+        <ref id="ladder_metalBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chairs_wood.obj" />
+        <ref id="chairs_woodBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chair_fabric_1.obj" />
+        <ref id="chair_fabric_1BSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chair_fabric_2.obj" />
+        <ref id="chair_fabric_2BSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_base.obj" />
+        <ref id="umbrella_baseBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_cylinders.obj" />
+        <ref id="umbrella_cylindersBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_top.obj" />
+        <ref id="umbrella_topBSDF" />
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/torus.obj" />
+        <ref id="torusBSDF" />
+    </shape> -->
+
+    <!-- <shape type="obj">
+        <string name="filename" value="meshes/light15.obj" />
+        <ref id="lightBSDF"/>
+        <emitter type="area">
+            <rgb name="radiance" value="10" />
+        </emitter>
+        <transform name="toWorld">
+			<translate x="0" y="0" z="0" />
+		</transform>
+    </shape> -->
+
+    <shape type="obj">
+        <string name="filename" value="meshes/light16.obj" />
+        <ref id="lightBSDF"/>
+        <emitter type="area">
+            <rgb name="radiance" value="60" />
+        </emitter>
+        <transform name="toWorld">
+			<translate x="0" y="0" z="0" />
+		</transform>
+        <!-- <transform name="toWorld">
+			<translate x="-0.21" y="0.696" z="-0.2078" />
+		</transform> -->
+    </shape>
+
+</scene>

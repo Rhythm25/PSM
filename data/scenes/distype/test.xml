@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+
+	<integrator type="path"/>
+
+	<sensor type="perspective">
+		<string name="fov_axis" value="x"/>
+		<float name="fov" value="103"/>
+		<float name="nearClip" value="0.010000"/>
+		<float name="farClip" value="10000.000000"/>
+		<transform name="to_world">
+			<lookAt origin="0,0,0.5" target="0,0,0" up="0, 1.0, 0.0"/>
+		</transform>
+		<sampler type="independent">
+			<integer name="sample_count" value="512"/>
+		</sampler>
+		<film type="hdrfilm">
+			<integer name="width" value="512"/>
+			<integer name="height" value="512"/>
+			<rfilter type="box"/>
+		</film>
+	</sensor>
+
+<!-- Materials -->
+    <bsdf type="diffuse" id="DishesBSDF">
+		<rgb value="0.725000 0.710000 0.680000" name="reflectance"/>
+	</bsdf>
+
+
+    <bsdf type="diffuse" id="TableBSDF">
+		<rgb value="0.9 0.9 0.9" name="reflectance"/>
+	</bsdf>
+
+    <bsdf type="diffuse" id="WallBSDF">
+		<rgb value="0.6 0.7 0.9" name="reflectance"/>
+	</bsdf>
+
+
+    <bsdf type="conductor" id="pure">
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+	
+	
+    <shape type="obj">
+		<string name="filename" value="tet1.obj" />
+		<ref id="TableBSDF" />
+        <!-- <boolean name="faceNormals" value="false" /> -->
+        <transform name="toWorld">
+			<translate x="-0.33" y="-0.1" z="0.10" />
+		</transform>
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="torus.obj" />
+		<ref id="TableBSDF" />
+        <!-- <boolean name="faceNormals" value="false" /> -->
+        <transform name="toWorld">
+			<translate x="0.00" y="0" z="0" />
+		</transform>
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="mirror1.obj" />
+		<ref id="pure" />
+        <transform name="toWorld">
+			<translate x="0" y="0" z="0" />
+		</transform>
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="mirror2.obj" />
+		<ref id="pure" />
+        <transform name="toWorld">
+			<translate x="0.08" y="0" z="0" />
+		</transform>
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="mirror3.obj" />
+		<ref id="pure" />
+        <transform name="toWorld">
+			<translate x="-0.08" y="0" z="0" />
+		</transform>
+	</shape>
+
+    <shape type="obj">
+		<string name="filename" value="wall.obj" />
+		<ref id="WallBSDF" />
+        <transform name="toWorld">
+			<translate x="0" y="0" z="0" />
+		</transform>
+	</shape>
+
+  
+    <shape type="obj">
+		<string name="filename" value="light2.obj"/>
+		<ref id="TableBSDF"/>
+		<emitter type="area">
+			<rgb value="35 35 35" name="radiance"/>
+		</emitter>
+
+        <transform name="toWorld">
+			<translate x="-0" y="-0" z="-0" />
+		</transform>
+	</shape>
+</scene>

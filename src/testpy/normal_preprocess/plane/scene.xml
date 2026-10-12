@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<scene version="0.5.0">
+	<integrator type="direct"/>
+
+	<sensor type="perspective">
+		<float name="fov" value="91.4928446"/>
+
+		<transform name="toWorld">
+			<lookat target="0.0, 0.0, 0.0" origin="0.0, 20.0, 10.0" up="0.0, 1.0, 0.0"/>
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="8"/>
+		</sampler>
+
+		<film type="hdrfilm">
+			<boolean name="banner" value="false"/>
+			<integer name="height" value="180"/>
+			<integer name="width" value="320"/>
+			<rfilter type="box"/>
+		</film>
+	</sensor>
+
+	<bsdf type="diffuse" id="white">
+		<spectrum name="reflectance" value="1.0, 1.0, 1.0"/>
+	</bsdf>
+
+
+	<shape type="obj">
+		<ref id="white"/>
+		<string name="filename" value="plane.obj"/>
+		<transform name="toWorld">
+			<scale x='10' y='10' z='10'/>
+		</transform>
+		<boolean name='faceNormals' value='true'/>
+	</shape>
+
+	<shape type="obj">
+		<ref id="white"/>
+		<string name="filename" value="emitter.obj"/>
+
+		<emitter type="area">
+			<spectrum name="radiance" value="5000.0, 0.0, 0.0"/>
+		</emitter>
+		<transform name="toWorld">
+			<rotate x="1" angle="180"/>
+			<scale x='0.1' y='0.1' z='0.1'/>
+			<translate y='60.0'/>
+		</transform>
+	</shape>
+
+</scene>

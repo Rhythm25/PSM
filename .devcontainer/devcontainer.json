@@ -1,0 +1,18 @@
+{
+  "name": "psdr_enzyme",
+  "image": "yzh2320/psdrenzyme:latest", // Or "dockerFile"
+//   "workspaceFolder": "/workspace",
+//   "workspaceMount": "source=remote-workspace,target=/workspace,type=volume", // remote-workspace : volume name
+  "extensions": ["ms-vscode.cpptools"],
+  "initializeCommand": "git submodule update --recursive --init",
+  "containerEnv": {
+    "LLVM_CC_NAME": "clang-12",
+    "LLVM_CXX_NAME": "clang++-12",
+    "LLVM_LINK_NAME": "llvm-link-12",
+    "LLVM_COMPILER": "clang",
+    "ENZYME_LIB": "/usr/local/lib/LLVMEnzyme-12.so",
+    "EMBREE_LIB": "/usr/lib/x86_64-linux-gnu/libembree3.so",
+    // "PYTHONPATH": "${containerWorkspaceFolder}:${containerWorkspaceFolder}/build_enzyme",
+	"remoteUser": "vscode"
+  }
+}

@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<scene version="0.5.0">
+	<integrator type="direct"/>
+
+	<sensor type="perspective">
+		<float name="fov" value="91.4928446"/>
+
+		<transform name="toWorld">
+			<lookat target="0.0, 0.0, 0.0" origin="0.0, 50.0, 0.0" up="1.0, 0.0, 0.0"/>
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="8"/>
+		</sampler>
+
+		<film type="hdrfilm">
+			<boolean name="banner" value="false"/>
+			<integer name="height" value="256"/>
+			<integer name="width" value="256"/>
+			<rfilter type="box"/>
+		</film>
+	</sensor>
+
+
+	<bsdf type="diffuse" id="white">
+		<spectrum name="reflectance" value="1.0, 1.0, 1.0"/>
+	</bsdf>
+
+
+	<shape type="obj">
+		<ref id="white"/>
+		<string name="filename" value="./data/mesh/kitty/tar/mesh.obj"/>
+		<boolean name="faceNormals" value="false"/>
+        <transform name="toWorld">
+            <rotate x="1.0" angle="90"/>
+            <rotate z="1.0" angle="180"/>
+            <scale x="15" y="15" z="15"/>
+        </transform>
+	</shape>
+
+    <shape type="obj">
+		<ref id="white"/>
+		<string name="filename" value="./data/mesh/kitty/plane.obj"/>
+
+		<emitter type="area">
+			<spectrum name="radiance" value="300.0, 300.0, 300.0"/>
+		</emitter>
+		<transform name="toWorld">
+			<rotate x="1" angle="180"/>
+			<scale x='1' y='1' z='1'/>
+			<translate y='110.0'/>
+		</transform>
+	</shape>
+
+	<shape type="obj">
+		<ref id="white"/>
+		<string name="filename" value="./data/mesh/kitty/plane.obj"/>
+
+		<emitter type="area">
+			<spectrum name="radiance" value="300.0, 300.0, 300.0"/>
+		</emitter>
+		<transform name="toWorld">
+			<scale x='1' y='1' z='1'/>
+			<translate y='-110.0'/>
+		</transform>
+	</shape>
+
+
+</scene>

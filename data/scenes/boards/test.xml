@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0">
+
+	<integrator type="path"/>
+
+    <sensor type="perspective">
+		<float name="farClip" value="10000" />
+		<float name="focusDistance" value="161.492" />
+		<float name="fov" value="70" />
+		<string name="fovAxis" value="x" />
+		<float name="nearClip" value="0.01" />
+		<transform name="toWorld">
+			<lookAt origin="3,  1.5,  0"
+                    target="0,  1.5,  0"
+                    up    ="0,  1,  0"/>
+		</transform>
+
+		<sampler type="independent">
+			<integer name="sampleCount" value="512" />
+		</sampler>
+
+		<film type="hdrfilm">
+			<integer name="height" value="512" />
+			<integer name="width" value="512" />
+			<rfilter type="box" />
+		</film>
+	</sensor>
+
+
+    <bsdf type="diffuse" id="white">
+        <rgb name="reflectance" value="0.885809, 0.698859, 0.666422"/>
+    </bsdf>
+
+    <bsdf type="diffuse" id="red">
+        <rgb name="reflectance" value="1, 0.5, 0.5"/>
+    </bsdf>
+
+    <bsdf type="roughconductor" id="roughrd">
+		<float name="alpha" value="0.005"/>
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+    <bsdf type="roughconductor" id="smoothrd">
+		<float name="alpha" value="0.001"/>
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+    <bsdf type="conductor" id="pure">
+		<float name="eta" value="2.9304" />
+		<float name="k" value="2.9996" />
+	</bsdf>
+
+    <!-- <shape type="obj" id="light">
+        <string name="filename" value="light.obj"/>
+        <ref id="white"/>
+        <emitter type="area">
+            <rgb name="radiance" value="200,200,200"/>
+        </emitter>
+        <transform name="toWorld">
+			<translate x="0" y="2" z="0" />
+		</transform>
+    </shape> -->
+
+    <!-- Shapes -->
+
+    <shape type="obj" id="left">
+        <string name="filename" value="left1.obj"/>
+        <ref id="roughrd"/>
+        <boolean name="faceNormals" value="true" />
+    </shape>
+
+    <shape type="obj" id="right">
+        <string name="filename" value="right1.obj"/>
+        <ref id="pure"/>
+        <boolean name="faceNormals" value="true" />
+    </shape>
+
+    <shape type="obj" id="middle">
+        <string name="filename" value="middle.obj"/>
+        <ref id="smoothrd"/>
+        <boolean name="faceNormals" value="true" />
+    </shape>
+
+    <shape type="obj" id="ground">
+        <string name="filename" value="floor.obj"/>
+        <ref id="white"/>
+    </shape>
+
+    <shape type="obj" id="Kitten">
+        <string name="filename" value="bird.obj"/>
+        <ref id="red"/>
+        <transform name="toWorld">
+			<translate x="4" y="0.5" z="0" />
+		</transform>
+        <boolean name="faceNormals" value="false" />
+
+        <emitter type="area">
+            <rgb name="radiance" value="20,20,20"/>
+        </emitter>
+    </shape>
+
+</scene>

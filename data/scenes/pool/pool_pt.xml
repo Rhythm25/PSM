@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+
+<scene version="2.2.1">
+    <integrator type="path">
+        <integer name="max_depth" value="7"/>
+    </integrator>
+
+    <sensor type="perspective">
+        <string name="fov_axis" value="larger"/>
+        <float name="fov" value="46.397181"/>
+
+        <transform name="to_world">
+            <rotate x="0.0" y="1.0" z="0.0" angle="180.00"/>
+            <rotate x="1.0" y="0.0" z="0.0" angle="-42.48"/>
+            <rotate x="0.0" y="1.0" z="0.0" angle="79.56"/>
+            <rotate x="0.0" y="0.0" z="1.0" angle="0.00"/>
+            <translate x="13.777025" y="14.458819" z="1.740857"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sample_count" value="32" />
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="1920" />
+            <integer name="height" value="1080" />
+            <boolean name="banner" value="true" />
+            <rfilter type="box" />
+        </film>
+    </sensor>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_inside.obj" />
+
+        <bsdf type="diffuse">
+            <spectrum name="reflectance" type="bitmap">
+                <string name="filename" value="textures/[2K]Tiles06/Tiles06_col.png"/>
+            </spectrum>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/water.obj"/>
+
+            <bsdf type="dielectric">
+                <float name="int_ior" value="1.33"/>
+            </bsdf>
+
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/pool_border.obj" />
+        <bsdf type="diffuse">
+            <spectrum name="reflectance" type="bitmap">
+                <string name="filename" value="textures/[2K]Tiles54/Tiles54_col.jpg"/>
+            </spectrum>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/floor1.obj" />
+        <bsdf type="diffuse">
+            <spectrum name="reflectance" type="bitmap">
+                <string name="filename" value="textures/[2K]Tiles27/Tiles27_col.jpg"/>
+            </spectrum>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/floor2.obj" />
+        <bsdf type="diffuse">
+            <spectrum name="reflectance" type="bitmap">
+                <string name="filename" value="textures/[2K]Tiles50/Tiles50_col.jpg"/>
+            </spectrum>
+        </bsdf>
+    </shape>
+
+
+    <shape type="obj">
+        <string name="filename" value="meshes/ladder_steps.obj" />
+        <bsdf type="roughplastic">
+            <string name="distribution" value="ggx"/>
+            <float name="alpha" value="0.1"/>
+            <rgb name="diffuse_reflectance" value="0.01, 0.01, 0.04"/>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/ladder_metal.obj" />
+        <bsdf type="roughconductor">
+            <string name="distribution" value="ggx"/>
+            <float name="alpha" value="0.2"/>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chairs_wood.obj" />
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0.73, 0.58, 0.43"/>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chair_fabric_1.obj" />
+        
+            <bsdf type="diffuse">
+                <spectrum name="reflectance" type="bitmap">
+                    <string name="filename" value="textures/Striped_cotton_01_2K_Base_Color.jpg"/>
+                </spectrum>
+            </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/chair_fabric_2.obj" />
+        
+            <bsdf type="diffuse">
+                <spectrum name="reflectance" type="bitmap">
+                    <string name="filename" value="textures/Striped_cotton_01_2K_Base_Color_2.jpg"/>
+                </spectrum>
+            </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_base.obj" />
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0.25, 0.25, 0.25"/>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_cylinders.obj" />
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0.03, 0.03, 0.03"/>
+        </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/umbrella_top.obj" />
+
+        
+            <bsdf type="diffuse">
+                <spectrum name="reflectance" type="bitmap">
+                    <string name="filename" value="textures/siggraph_logo.png"/>
+                </spectrum>
+            </bsdf>
+    </shape>
+
+    <shape type="obj">
+        <string name="filename" value="meshes/torus.obj" />
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0.8, 0.126, 0.407"/>
+        </bsdf>
+    </shape>
+
+    <!-- <emitter type="envmap">
+
+        <string name="filename" value="textures/quarry_03_1k.exr"/>
+        <float name="scale" value="0.4"/>
+
+        <transform name="to_world">
+            <rotate x="0.0" y="1.0" z="0.0" angle="170"/>
+        </transform>
+    </emitter> -->
+    <shape type="obj">
+        <string name="filename" value="meshes/light.obj" />
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0,0,0" />
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="40" />
+        </emitter>
+    </shape>
+
+</scene>
